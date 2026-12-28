@@ -5,293 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Angelo Brajuka — Portfolio</title>
-  <style>
-    /* --- CSS Variables for Easy Color & Font Customization --- */
-    :root {
-      --bg-color: #ffffff;
-      --surface-color: #f8f9fa;
-      --text-primary: #1a1a1a;
-      --text-secondary: #555555;
-      --accent-color: #2563eb;
-      /* Change this to your preferred highlight color */
-      --border-color: #e5e7eb;
-      --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    /* --- Reset & Base Styles --- */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: var(--font-main);
-      background-color: var(--bg-color);
-      color: var(--text-primary);
-      line-height: 1.6;
-    }
-
-    a {
-      color: var(--accent-color);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    /* --- Navigation Menu Bar --- */
-    header {
-      background-color: var(--bg-color);
-      border-bottom: 1px solid var(--border-color);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .nav-container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      cursor: pointer;
-    }
-
-    .nav-links {
-      list-style: none;
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    .nav-links button {
-      background: none;
-      border: none;
-      font-family: inherit;
-      font-size: 1rem;
-      color: var(--text-secondary);
-      cursor: pointer;
-      padding: 0.25rem 0;
-      border-bottom: 2px solid transparent;
-      transition: color 0.2s, border-color 0.2s;
-    }
-
-    .nav-links button:hover,
-    .nav-links button.active {
-      color: var(--accent-color);
-      border-bottom-color: var(--accent-color);
-      font-weight: 500;
-    }
-
-    /* --- Main Layout & Page Switching --- */
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem;
-      min-height: calc(100vh - 130px);
-    }
-
-    .page-section {
-      display: none;
-      animation: fadeIn 0.3s ease-in-out;
-    }
-
-    .page-section.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(5px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    h1 {
-      font-size: 2.5rem;
-      margin-bottom: 1rem;
-      line-height: 1.2;
-    }
-
-    h2 {
-      font-size: 1.75rem;
-      margin-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 0.5rem;
-    }
-
-    p {
-      margin-bottom: 1.25rem;
-      color: var(--text-secondary);
-    }
-
-    /* --- Buttons --- */
-    .btn {
-      display: inline-block;
-      background-color: var(--accent-color);
-      color: #ffffff;
-      padding: 0.75rem 1.5rem;
-      border-radius: 6px;
-      font-weight: 500;
-      border: none;
-      cursor: pointer;
-      margin-top: 0.5rem;
-    }
-
-    .btn:hover {
-      opacity: 0.9;
-      text-decoration: none;
-    }
-
-    /* --- Project Grid & Cards --- */
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-      margin-top: 1.5rem;
-    }
-
-    .project-card {
-      background-color: var(--surface-color);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Responsive 16:9 Container for Videos or Images */
-    .media-wrapper {
-      position: relative;
-      width: 100%;
-      padding-top: 56.25%;
-      /* 16:9 Aspect Ratio */
-      background-color: #e5e7eb;
-    }
-
-    .media-wrapper iframe,
-    .media-wrapper video,
-    .media-wrapper img {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-      object-fit: cover;
-    }
-
-    .media-placeholder {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #6b7280;
-      font-size: 0.9rem;
-      text-align: center;
-      padding: 1rem;
-    }
-
-    .project-info {
-      padding: 1.5rem;
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .project-info h3 {
-      font-size: 1.25rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .project-tags {
-      font-size: 0.85rem;
-      color: var(--accent-color);
-      margin-bottom: 0.75rem;
-      font-weight: 500;
-    }
-
-    .project-links {
-      margin-top: auto;
-      padding-top: 1rem;
-      display: flex;
-      gap: 1rem;
-      font-size: 0.95rem;
-    }
-
-    /* --- Skills / About List --- */
-    .skills-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      list-style: none;
-      margin-top: 1rem;
-    }
-
-    .skills-list li {
-      background-color: var(--surface-color);
-      border: 1px solid var(--border-color);
-      padding: 0.4rem 0.9rem;
-      border-radius: 20px;
-      font-size: 0.9rem;
-    }
-
-    /* --- Contact Box --- */
-    .contact-box {
-      background-color: var(--surface-color);
-      border: 1px solid var(--border-color);
-      padding: 2rem;
-      border-radius: 8px;
-    }
-
-    .contact-list {
-      list-style: none;
-      margin-top: 1rem;
-    }
-
-    .contact-list li {
-      margin-bottom: 0.75rem;
-      font-size: 1.05rem;
-    }
-
-    /* --- Footer --- */
-    footer {
-      text-align: center;
-      padding: 1.5rem;
-      border-top: 1px solid var(--border-color);
-      color: var(-text-secondary);
-      font-size: 0.9rem;
-    }
-
-    /* --- Mobile Adjustments --- */
-    @media (max-width: 600px) {
-      .nav-container {
-        flex-direction: column;
-        gap: 0.75rem;
-      }
-
-      h1 {
-        font-size: 2rem;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -300,11 +14,11 @@
   <header>
     <div class="nav-container">
       <div class="logo" onclick="showPage('home')">Angelo Brajuka</div>
+
       <nav>
         <ul class="nav-links">
           <li><button class="nav-btn active" data-target="home" onclick="showPage('home')">Home</button></li>
-          <li><button class="nav-btn" data-target="projects" onclick="showPage('projects')">Projects</button></li>
-          <li><button class="nav-btn" data-target="about" onclick="showPage('about')">About</button></li>
+          <li><button class="nav-btn" data-target="resume" onclick="showPage('resume')">Resume</button></li>
           <li><button class="nav-btn" data-target="contact" onclick="showPage('contact')">Contact</button></li>
         </ul>
       </nav>
@@ -312,81 +26,78 @@
   </header>
 
   <main>
-    <!-- PAGE 1: HOME -->
+    <!-- HOME -->
     <section id="home" class="page-section active">
-      <h1>Angelo Brajuka</h1>
-      <p style="font-size: 1.25rem; color: var(--text-primary);">
-        Software Developer
-      </p>
+      <h1 style="margin-right: 20px;">Software Developer</h1>
+
       <p>
-        [Write a short 2–3 sentence introduction here. Highlight what you build, what problems you enjoy solving, and
+        [Write a short 2-3 sentence introduction here. Highlight what you build, what problems you enjoy solving, and
         what you are currently looking for.]
       </p>
-      <p>
-        <video width="40%" controls poster="thumbnail.jpg">
-          <source src="video/sCVY1pUJ.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-      </p>
-      <button class="btn" onclick="showPage('projects')">View My Work</button>
-    </section>
 
-    <!-- PAGE 2: PROJECTS -->
-    <section id="projects" class="page-section">
-      <h2>Selected Projects</h2>
-      <p>[Optional brief intro to your work, demos, or experiments.]</p>
+      <h2>Projects</h2>
 
-      <div class="project-grid">
+      <div class="project-list">
 
-        <!-- Project Card 1 -->
-        <article class="project-card">
-          <div class="media-wrapper">
-            <div class="media-placeholder">
-              [Paste Video Embed &lt;iframe&gt; or &lt;video&gt; Here]
+        <!-- Project Panel highway boxes -->
+        <article id="highway-project" class="project-panel" onclick="toggleProject(this)">
+          <div class="panel-header">
+            <div class="panel-cover">
+              <img src="images/highway_boxes.png" alt="err">
+            </div>
+            <div class="panel-summary">
+              <div class="panel-title-row">
+                <h3>Background Removal Object Tracking</h3>
+                <span class="expand-icon">+</span>
+              </div>
+              <div class="project-tags">[Tech Stack — Python • OpenCV]</div>
             </div>
           </div>
-          <div class="project-info">
-            <h3>[Project Title 1]</h3>
-            <div class="project-tags">[Tech Stack — e.g., Python • OpenCV • C++]</div>
-            <p>[Describe what this project does, how you built it, and what the demo video shows.]</p>
-            <div class="project-links">
-              <a href="[https://github.com]" target="_blank" rel="noopener">Source Code</a>
-              <a href="[https://example.com]" target="_blank" rel="noopener">Details</a>
-            </div>
-          </div>
-        </article>
 
-        <!-- Project Card 2 -->
-        <article class="project-card">
-          <div class="media-wrapper">
-            <div class="media-placeholder">
-              [Project Screenshot or Video Demo]
-            </div>
-          </div>
-          <div class="project-info">
-            <h3>[Project Title 2]</h3>
-            <div class="project-tags">[Tech Stack — e.g., PyTorch • React • HTML/CSS]</div>
-            <p>[Brief description of the project, key challenges solved, and outcomes.]</p>
-            <div class="project-links">
-              <a href="[https://github.com]" target="_blank" rel="noopener">Source Code</a>
-              <a href="[https://example.com]" target="_blank" rel="noopener">Live Demo</a>
+          <div class="panel-details">
+            <div class="details-inner">
+              <p>
+                <video class="synced-video" width="40%" controls poster="thumbnail.jpg">
+                  <source src="video/highway_boxes_cut.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                <video class="synced-video" width="40%" controls poster="thumbnail.jpg">
+                  <source src="video/highway_mask.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+              </p>
+
+              <p>[Detailed write-up: explain the problem, your approach, technical challenges, and results.]</p>
+
+              <!-- <div class="project-links">
+                <a href="[https://github.com]" target="_blank" rel="noopener">Source Code</a>
+              </div> -->
             </div>
           </div>
         </article>
 
-        <!-- Project Card 3 -->
-        <article class="project-card">
-          <div class="media-wrapper">
-            <div class="media-placeholder">
-              [Project Screenshot or Video Demo]
+        <!-- Project Panel 2 -->
+        <article class="project-panel" onclick="toggleProject(this)">
+          <div class="panel-header">
+            <div class="panel-cover">
+              <div class="media-placeholder">[Cover Image]</div>
+            </div>
+            <div class="panel-summary">
+              <div class="panel-title-row">
+                <h3>[Project Title 2]</h3>
+                <span class="expand-icon">+</span>
+              </div>
+              <div class="project-tags">[Tech Stack — e.g., PyTorch • React • HTML/CSS]</div>
             </div>
           </div>
-          <div class="project-info">
-            <h3>[Project Title 3]</h3>
-            <div class="project-tags">[Tech Stack — e.g., C++20 • Raylib • OpenGL]</div>
-            <p>[Brief description of the project, key challenges solved, and outcomes.]</p>
-            <div class="project-links">
-              <a href="[https://github.com]" target="_blank" rel="noopener">Source Code</a>
+
+          <div class="panel-details">
+            <div class="details-inner">
+              <p>[Detailed write-up: explain the problem, your approach, technical challenges, and results.]</p>
+              <div class="project-links">
+                <a href="[https://github.com]" target="_blank" rel="noopener">Source Code</a>
+                <a href="[https://example.com]" target="_blank" rel="noopener">Details</a>
+              </div>
             </div>
           </div>
         </article>
@@ -394,36 +105,43 @@
       </div>
     </section>
 
-    <!-- PAGE 3: ABOUT -->
-    <section id="about" class="page-section">
-      <h2>About Me</h2>
-      <p>[Paragraph 1: Share your background, education, or how you got started in your field.]</p>
-      <p>[Paragraph 2: Talk about your current focus areas, favorite tools, or side projects.]</p>
+    <!-- Resume -->
+    <section id="resume" class="page-section">
+      <h2>Resume</h2>
 
-      <h3 style="margin-top: 2rem;">Skills &amp; Technologies</h3>
-      <ul class="skills-list">
-        <li>[Skill 1 — e.g., Python]</li>
-        <li>[Skill 2 — e.g., C / C++]</li>
-        <li>[Skill 3 — e.g., Computer Vision]</li>
-        <li>[Skill 4 — e.g., Git &amp; Linux]</li>
-        <li>[Skill 5 — e.g., HTML / CSS / JS]</li>
-      </ul>
+      <div class="download-wrapper">
+        <a href="pdf/Resume.pdf" download="Angelo Brajuka - Resume.pdf" class="download-btn">Download PDF</a>
+      </div>
+
+      <br />
+
+      <h2></h2>
+
+      <h2>Employment History</h2>
+
+      <h3>test</h3>
+      <p>
+        test
+      </p>
+
+      </div>
+
+
+
     </section>
 
-    <!-- PAGE 4: CONTACT -->
+    <!-- Contact -->
     <section id="contact" class="page-section">
       <h2>Get In Touch</h2>
       <div class="contact-box">
         <p>[Add a short note letting visitors know if you are open to internships, full-time roles, or collaborations.]
         </p>
         <ul class="contact-list">
-          <li><strong>Email:</strong> <a href="mailto:[brajuka.angelo@gamil.com]">[brajuka.angelo@gamil.com]</a></li>
-          <li><strong>GitHub:</strong> <a href="[https://github.com]" target="_blank"
-              rel="noopener">[github.com/yourusername]</a></li>
-          <li><strong>LinkedIn:</strong> <a href="[https://linkedin.com]" target="_blank"
-              rel="noopener">[linkedin.com/in/yourusername]</a></li>
-          <li><strong>Resume:</strong> <a href="[link-to-your-resume.pdf]" target="_blank" rel="noopener">[Download PDF
-              Resume]</a></li>
+          <li><strong>Email:</strong> <a href="mailto:brajuka.angelo@gmail.com">brajuka.angelo@gmail.com</a></li>
+          <li><strong>GitHub:</strong> <a href="https://github.com/angebrajuka" target="_blank"
+              rel="noopener">github.com/angebrajuka</a></li>
+          <li><strong>LinkedIn:</strong> <a href="http://www.linkedin.com/in/angelo-brajuka-197b4422a" target="_blank"
+              rel="noopener">linkedin.com/in/angelo-brajuka</a></li>
         </ul>
       </div>
     </section>
@@ -461,13 +179,94 @@
       window.scrollTo(0, 0);
     }
 
+    function toggleProject(panel) {
+      // Ignore clicks on links or video players inside the panel
+      if (event.target.closest('a, video, iframe')) {
+          return;
+      }
+      panel.classList.toggle('expanded');
+    }
+
     window.addEventListener('DOMContentLoaded', function () {
       const hash = window.location.hash.replace('#', '');
       if (hash && document.getElementById(hash)) {
         showPage(hash);
       }
+
+      const firstProjectVideos = Array.from(
+        document.querySelectorAll('#highway-project .synced-video')
+      );
+      let syncing = false;
+
+      if (firstProjectVideos.length > 1) {
+        firstProjectVideos.forEach(function (video) {
+          video.addEventListener('play', function () {
+            if (syncing) return;
+            syncing = true;
+
+            firstProjectVideos.forEach(function (otherVideo) {
+              if (otherVideo === video) return;
+
+              if (Math.abs(otherVideo.currentTime - video.currentTime) > 0.05) {
+                otherVideo.currentTime = video.currentTime;
+              }
+              otherVideo.playbackRate = video.playbackRate;
+              if (otherVideo.paused) {
+                otherVideo.play().catch(function () {});
+              }
+            });
+
+            syncing = false;
+          });
+
+          video.addEventListener('pause', function () {
+            if (syncing) return;
+            syncing = true;
+            firstProjectVideos.forEach(function (otherVideo) {
+              if (otherVideo !== video) otherVideo.pause();
+            });
+            syncing = false;
+          });
+
+          video.addEventListener('seeked', function () {
+            if (syncing) return;
+            syncing = true;
+            firstProjectVideos.forEach(function (otherVideo) {
+              if (otherVideo !== video &&
+                  Math.abs(otherVideo.currentTime - video.currentTime) > 0.05) {
+                otherVideo.currentTime = video.currentTime;
+              }
+            });
+            syncing = false;
+          });
+
+          video.addEventListener('ratechange', function () {
+            if (syncing) return;
+            syncing = true;
+            firstProjectVideos.forEach(function (otherVideo) {
+              if (otherVideo !== video) {
+                otherVideo.playbackRate = video.playbackRate;
+              }
+            });
+            syncing = false;
+          });
+
+          video.addEventListener('timeupdate', function () {
+            if (syncing) return;
+            syncing = true;
+            firstProjectVideos.forEach(function (otherVideo) {
+              if (otherVideo !== video &&
+                  Math.abs(otherVideo.currentTime - video.currentTime) > 0.25) {
+                otherVideo.currentTime = video.currentTime;
+              }
+            });
+            syncing = false;
+          });
+        });
+      }
     });
   </script>
+
 </body>
 
 </html>
