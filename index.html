@@ -34,7 +34,7 @@
       <div class="project-list">
 
         <!-- Project Panel highway boxes -->
-        <article id="highway-project" class="project-panel">
+        <article class="project-panel">
           <div class="panel-header" onclick="toggleProject(this.closest('.project-panel'))">
             <div class="panel-cover">
               <img src="images/highway_boxes.png" alt="err">
@@ -44,7 +44,7 @@
                 <h3>Background Removal Object Tracking</h3>
                 <span class="expand-icon">+</span>
               </div>
-              <div class="project-tags">[Tech Stack — Python • OpenCV]</div>
+              <div class="project-tags">[Python • OpenCV]</div>
             </div>
           </div>
 
@@ -72,6 +72,7 @@
           </div>
         </article>
 
+
         <!-- Project Panel DAVE -->
         <article class="project-panel">
           <div class="panel-header" onclick="toggleProject(this.closest('.project-panel'))">
@@ -83,7 +84,7 @@
                 <h3>FRC Programming Mentor, Team 3683</h3>
                 <span class="expand-icon">+</span>
               </div>
-              <div class="project-tags">[Tech Stack — Java • C++ • WPIlib • OpenCV</div>
+              <div class="project-tags">[Java • C++ • WPIlib • OpenCV</div>
             </div>
           </div>
 
@@ -94,7 +95,7 @@
               <p>PID control, motion profiles, fiducial tracking, object detection, dynamic path adjustment, precise alignment, 4 wheel steering kinematics and odometry, automated subsytem coordination.</p>
 
               <p>Each January, a new game is announced, and teams spend 6-8 weeks prototyping, designing, building, and prototyping their robots.</p>
-              <h4>autonomous highlights:</h4>
+              <h4>Autonomous Highlights:</h4>
               <br/>
 
               <div class="project-row">
@@ -147,6 +148,115 @@
             </div>
           </div>
         </article>
+
+
+        <!-- Project Panel physics sim -->
+        <article class="project-panel">
+          <div class="panel-header" onclick="toggleProject(this.closest('.project-panel'))">
+            <div class="panel-cover">
+              <img src="images/physics.png" alt="err">
+            </div>
+            <div class="panel-summary">
+              <div class="panel-title-row">
+                <h3>Physics Engine</h3>
+                <span class="expand-icon">+</span>
+              </div>
+              <div class="project-tags">[Tech Stack — C • SDL2]</div>
+            </div>
+          </div>
+
+          <div class="panel-details">
+            <div class="details-inner">
+              <div class="project-row">
+                <div class="description-box">
+                  <p>Single-header physics engine with rigidbody elastic collisions, arbitrary polygonal collider shapes, and rotations.</p>
+                  <p>Intended for use as part of a game engine, can easily add sobj (static objects) and mobj (movable objects) with single function calls, and a single loop handles all the calculations between objects. Can have custom material properties per object.</p>
+                  <p>Debug mode (shown right) highlights edges of most recent collision.</p>
+                </div>
+                <div class="video-box">
+                  <video controls>
+                    <source src="video/physics.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/angebrajuka/physics" target="_blank" rel="noopener">Source Code</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+
+        <!-- Project Panel Robot CAD -->
+        <article id="empty-project" class="project-panel">
+          <div class="panel-header" onclick="toggleProject(this.closest('.project-panel'))">
+            <div class="panel-cover">
+              <img src="images/DyeRotorCAD.png" alt="err">
+            </div>
+            <div class="panel-summary">
+              <div class="panel-title-row">
+                <h3>FRC Robot CAD and Simulation</h3>
+                <span class="expand-icon">+</span>
+              </div>
+              <div class="project-tags">[Onshape • WPIlib • C++ • AdvantageScope]</div>
+            </div>
+          </div>
+
+          <div class="panel-details">
+            <div class="details-inner">
+              <p>
+                <video width="49%" controls>
+                  <source src="video/dye_auto.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                <video width="49%" controls>
+                  <source src="video/dye_tele.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+              </p>
+
+              <p>Robot designed in Onshape, then CAD imported into AdvantageScope visualization, simulated with WPIlib motor sims, custom physics sim for the ball trajectories.</p>
+
+              <p>(left) autonomous Routine with shoot-on-the-move compensation, (right) teleop showing more close-up the different mechanisms moving.</p>
+
+
+
+              <div class="project-links">
+                <a href="https://github.com/angebrajuka/or_dye_trying" target="_blank" rel="noopener">Source Code</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+
+        <!-- Project Panel GUITAR -->
+        <article class="project-panel">
+          <div class="panel-header" onclick="toggleProject(this.closest('.project-panel'))">
+            <div class="panel-cover">
+              <img src="images/guitar.jpg" alt="err">
+            </div>
+            <div class="panel-summary">
+              <div class="panel-title-row">
+                <h3>Custom Guitar</h3>
+                <span class="expand-icon">+</span>
+              </div>
+              <div class="project-tags">[Onshape]</div>
+            </div>
+          </div>
+
+          <div class="panel-details">
+            <div class="details-inner">
+              <img src="images/guitarCAD1.png" width=51% alt="err">
+              <img src="images/guitarCAD2.png" width=45% alt="err">
+
+              <p>Custom designed guitar based on Gibson SG and Fender Jazzmaster shapes, with routing for Floyd Rose bridge and custom electronics.</p>
+              <p>Design done in Onshape, and then cut on CNC router. Glue up and finishing done by hand.</p>
+
+            </div>
+          </div>
+        </article>
+
 
       </div>
 
