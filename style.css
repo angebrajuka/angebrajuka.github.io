@@ -288,6 +288,36 @@ p {
     }
 }
 
+.project-row {
+  display: flex;
+  align-items: center; /* Vertically centers the text next to the video */
+  gap: 24px;           /* Space between the video and text */
+  margin-bottom: 40px;
+}
+
+.video-box {
+  flex: 1;             /* Takes up 50% of the row */
+}
+
+.video-box video {
+  width: 100%;         /* Ensures video fills its container without overflowing */
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+
+.description-box {
+  flex: 1;             /* Takes up the other 50% of the row */
+}
+
+/* Stack vertically on mobile screens */
+@media (max-width: 768px) {
+  .project-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
 /* Responsive 16:9 Container for Videos or Images */
 .media-wrapper {
     position: relative;

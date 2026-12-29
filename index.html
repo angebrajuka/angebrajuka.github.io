@@ -72,7 +72,7 @@
           </div>
         </article>
 
-        <!-- Project Panel 2 -->
+        <!-- Project Panel DAVE -->
         <article class="project-panel">
           <div class="panel-header" onclick="toggleProject(this.closest('.project-panel'))">
             <div class="panel-cover">
@@ -90,9 +90,56 @@
           <div class="panel-details">
             <div class="details-inner">
               <p>First Robotics Competition (FRC) is a highschool STEM program lead by adult mentors, centered around designing, building, and competiting with industrial-scale robots.</p>
+
+              <p>PID control, motion profiles, fiducial tracking, object detection, dynamic path adjustment, precise alignment, 4 wheel steering kinematics and odometry, automated subsytem coordination.</p>
+
               <p>Each January, a new game is announced, and teams spend 6-8 weeks prototyping, designing, building, and prototyping their robots.</p>
-              <h4>highlights:</h4>
-              <p>videos coming soon...</p>
+              <h4>autonomous highlights:</h4>
+              <br/>
+
+              <div class="project-row">
+                <div class="video-box">
+                  <video controls>
+                    <source src="video/auto2026.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                <div class="description-box">
+                  <h3>2026 FIRST Rebuilt</h3>
+                  <p>Camera on turret tracks fiducial markers on the goal to calculate the robot's position on the field, which is then used in conjunction with the speed of the robot to calculate the angle to fire the game pieces (yellow balls).</p>
+                  <p>Shoot-on-the-move compensation is used to cancel out the robot's movement and make shots regardless of chassis movement.</p>
+                </div>
+              </div>
+
+              <div class="project-row">
+                <div class="video-box">
+                  <video controls>
+                    <source src="video/auto2025.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                <div class="description-box">
+                  <h3>2025 FIRST Reefscape</h3>
+                  <p>Front-facing cameras track fiducial markers, combined with heading measurements from the gyro, calculate the robot's goal-relative position within 1/4", which is used with a precise alignment routine to ensure accurate scoring.</p>
+                  <p>Time-of-flights sensors detect the game pieces (white PVC pipe) and the robot automatically synces subsystems to prevent jams while intaking.</p>
+                </div>
+              </div>
+
+              <div class="project-row">
+                <div class="video-box">
+                  <video controls>
+                    <source src="video/auto2024.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                <div class="description-box">
+                  <h3>2024 FIRST Crescendo</h3>
+                  <p>Rear-facing camera tracks gamepieces (orange rings) and feeds angle offset to robot controller, which adapts the path to precisely align with and acquire them.</p>
+                  <p>Front-facing camera tracks fiducial markers below goal and returns angle offset to precicely align shooter before releasing the gamepiece.</p>
+                </div>
+              </div>
+
+              
               <div class="project-links">
                 <a href="https://github.com/FRC3683" target="_blank" rel="noopener">Source Code</a>
                 <a href="https://teamdave.ca/" target="_blank" rel="noopener">The Team</a>
