@@ -262,12 +262,11 @@
 
 
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
 
     const themeToggle = document.getElementById('theme-toggle');
     const savedTheme = localStorage.getItem('theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+    const initialTheme = 'light';//savedTheme || (prefersDark ? 'dark' : 'light');
 
     function applyTheme(theme) {
       const isDark = theme === 'dark';

@@ -297,10 +297,12 @@ p {
 
 .video-box {
   flex: 1;             /* Takes up 50% of the row */
+  min-width: 0;
 }
 
 .video-box video {
   width: 100%;         /* Ensures video fills its container without overflowing */
+  max-width: 100%;
   height: auto;
   border-radius: 8px;
   display: block;
