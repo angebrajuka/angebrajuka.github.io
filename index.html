@@ -17,7 +17,7 @@
 
       <nav>
         <ul class="nav-links">
-          <li><button class="nav-btn active" data-target="home" onclick="showPage('home')">Home</button></li>
+          <li><button class="nav-btn active" data-target="home" onclick="showPage('home')">Projects</button></li>
           <li><button class="nav-btn" data-target="resume" onclick="showPage('resume')">Resume</button></li>
           <li><button class="nav-btn" data-target="contact" onclick="showPage('contact')">Contact</button></li>
         </ul>
@@ -28,20 +28,14 @@
   <main>
     <!-- HOME -->
     <section id="home" class="page-section active">
-      <h1 style="margin-right: 20px;">Software Developer</h1>
-
-      <p>
-        [Write a short 2-3 sentence introduction here. Highlight what you build, what problems you enjoy solving, and
-        what you are currently looking for.]
-      </p>
 
       <h2>Projects</h2>
 
       <div class="project-list">
 
         <!-- Project Panel highway boxes -->
-        <article id="highway-project" class="project-panel" onclick="toggleProject(this)">
-          <div class="panel-header">
+        <article id="highway-project" class="project-panel">
+          <div class="panel-header" onclick="toggleProject(this.closest('.project-panel'))">
             <div class="panel-cover">
               <img src="images/highway_boxes.png" alt="err">
             </div>
@@ -67,7 +61,13 @@
                 </video>
               </p>
 
-              <p>[Detailed write-up: explain the problem, your approach, technical challenges, and results.]</p>
+              <p>For CS484 - Computational Vision - final project, my chosen topic was tracking moving foreground objects through background subtraction.</p>
+
+              <p>There is an exponential moving average (EMA) filter running on the pixels of each frame to calculate an approximate background frame which can be subtracted from the current frame. This is robust to a slowly changing background like lighting changing throughout the day or other small changes to the background.
+              </p>
+              <p>After the foreground is isolated, some brightness correction and smoothing is done to create a foreground mask, which can then be scanned for connected components to outline the moving foreground objects.
+              </p>
+
 
               <!-- <div class="project-links">
                 <a href="[https://github.com]" target="_blank" rel="noopener">Source Code</a>
@@ -77,32 +77,38 @@
         </article>
 
         <!-- Project Panel 2 -->
-        <article class="project-panel" onclick="toggleProject(this)">
-          <div class="panel-header">
+        <article class="project-panel">
+          <div class="panel-header" onclick="toggleProject(this.closest('.project-panel'))">
             <div class="panel-cover">
-              <div class="media-placeholder">[Cover Image]</div>
+              <img src="images/dave.png" alt="err">
             </div>
             <div class="panel-summary">
               <div class="panel-title-row">
-                <h3>[Project Title 2]</h3>
+                <h3>FRC Programming Mentor, Team 3683</h3>
                 <span class="expand-icon">+</span>
               </div>
-              <div class="project-tags">[Tech Stack — e.g., PyTorch • React • HTML/CSS]</div>
+              <div class="project-tags">[Tech Stack — Java • C++ • WPIlib • OpenCV</div>
             </div>
           </div>
 
           <div class="panel-details">
             <div class="details-inner">
-              <p>[Detailed write-up: explain the problem, your approach, technical challenges, and results.]</p>
+              <p>First Robotics Competition (FRC) is a highschool STEM program lead by adult mentors, centered around designing, building, and competiting with industrial-scale robots.</p>
+              <p>Each January, a new game is announced, and teams spend 6-8 weeks prototyping, designing, building, and prototyping their robots.</p>
+              <h4>highlights:</h4>
+              <p>videos coming soon...</p>
               <div class="project-links">
-                <a href="[https://github.com]" target="_blank" rel="noopener">Source Code</a>
-                <a href="[https://example.com]" target="_blank" rel="noopener">Details</a>
+                <a href="https://github.com/FRC3683" target="_blank" rel="noopener">Source Code</a>
+                <a href="https://teamdave.ca/" target="_blank" rel="noopener">The Team</a>
               </div>
             </div>
           </div>
         </article>
 
       </div>
+
+      <br/>
+      Page under construction, more projects to be added
     </section>
 
     <!-- Resume -->
@@ -115,16 +121,82 @@
 
       <br />
 
-      <h2></h2>
+      <h2>Technical Skills Summary</h2>
+
+      <ul>
+        <li>Languages:    C, C++, C#, Lua, Java, JavaScript/Typescript, Python, SQL</li>
+        <li>Paradigms:    Functional, OOP, Dynamic programming</li>
+        <li>Integrations: Bluetooth, REST, web-service JSON, OpenGL, Tableau DB </li>
+        <li>OSs + Tools:  Linux, Windows, Android, GitHub CI/CD, Azure, Bitbucket</li>
+        <li>Other:            Multi-threaded programming, and agile/scrum </li>
+      </ul>
+
+      <br>
+      <br>
 
       <h2>Employment History</h2>
 
-      <h3>test</h3>
-      <p>
-        test
-      </p>
+      <h3>Software Team Lead and Mentor, FIRST Robotics</h3>
+      <h4>(2018-current)</h4>
+      <ul>
+        <li>8 seasons of robotics programming for FRC robots in Java and C++</li>
+        <li>Autonomous programming using PID, motion profiling, sensors, and computer vision</li>
+        <li>Holonomic drivetrain kinematics and autonomous trajectory planning</li>
+        <li>Robot simulation for safe and remote testing</li>
+        <li>10 months of VEX and Arduino hardware interfacing (C)</li>
+      </ul>
 
-      </div>
+      <br/>
+
+      <h3>Software Development Co-op, Pegasus Aeronautics</h3>
+      <h4>(2026 Jan-Aug)</h4>
+      <ul>
+        <li>Designed and developed C# custom interface for drone pilots</li>
+        <li>Implemented Python utilities for radio testing and log analysis</li>
+        <li>Developed bootloader for critical self-balancing battery firmware</li>
+        <li>Modified firmware for fuel injection system for alternate fuel</li>
+        <li>Researched and developed Lua scripts for automated landing</li>
+        <li>Modified Bitbucket pipelines and developed Python CI/CD tools</li>
+      </ul>
+
+      <br/>
+
+      <h3>Software Development Intern, Bentley Systems</h3>
+      <h4>(2025 Jan-Apr)</h4>
+      <ul>
+        <li>Implemented CI/CD scans (Gitleaks, SecretScan, jQuery)</li>
+        <li>Developed and enhanced backend web-server application (JavaScript)</li>
+        <li>Delivered product with application packager (C#)</li>
+      </ul>
+
+      <br/>
+
+      <h3>Software Developer, Acronym</h3>
+      <h4>(2024 Jan-Apr)</h4>
+      <ul>
+        <li>Developed structural engineering design software utilizing National Building Code formulas (C++)</li>
+        <li>Developed additions to existing front-end (C++ MFC framework)</li>
+      </ul>
+
+      <br/>
+
+      <h3>Software Developer, Bloom</h3>
+      <h4>(2023 May-Aug)</h4>
+      <ul>
+        <li>Game development, optimization, and major refactoring (C#, Unity)</li>
+        <li>Developed multiplayer framework (Azure PlayFab, Node.js)</li>
+        <li>Enhanced web-based development tool (Node.js server)</li>
+      </ul>
+
+      <br/>
+
+      <h3>Bioinformatics Developer, Rockefeller University</h3>
+      <h4>(2022 Feb-June)</h4>
+      <ul>
+        <li>Developed genome analysis code with PHD guidance (C++)</li>
+        <li>Designed and implemented automated testing and GitHub workflow</li>
+        <li>Optimize algorithms for bioinformatics tools</li>
+      </ul>
 
 
 
@@ -132,10 +204,8 @@
 
     <!-- Contact -->
     <section id="contact" class="page-section">
-      <h2>Get In Touch</h2>
+      <h2>Contact</h2>
       <div class="contact-box">
-        <p>[Add a short note letting visitors know if you are open to internships, full-time roles, or collaborations.]
-        </p>
         <ul class="contact-list">
           <li><strong>Email:</strong> <a href="mailto:brajuka.angelo@gmail.com">brajuka.angelo@gmail.com</a></li>
           <li><strong>GitHub:</strong> <a href="https://github.com/angebrajuka" target="_blank"
@@ -147,12 +217,30 @@
     </section>
   </main>
 
-  <footer>
-    &copy; <span id="year"></span> Angelo Brajuka. Built with plain HTML, CSS, and JS.
-  </footer>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    const themeToggle = document.getElementById('theme-toggle');
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.dataset.theme = theme;
+      themeToggle.textContent = isDark ? 'Light' : 'Dark';
+      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+    }
+
+    applyTheme(initialTheme);
+
+    themeToggle.addEventListener('click', function () {
+      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      localStorage.setItem('theme', nextTheme);
+    });
 
     function showPage(pageId) {
       const sections = document.querySelectorAll('.page-section');
@@ -180,10 +268,6 @@
     }
 
     function toggleProject(panel) {
-      // Ignore clicks on links or video players inside the panel
-      if (event.target.closest('a, video, iframe')) {
-          return;
-      }
       panel.classList.toggle('expanded');
     }
 

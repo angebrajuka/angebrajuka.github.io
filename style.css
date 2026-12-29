@@ -9,6 +9,15 @@
     --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
+:root[data-theme="dark"] {
+    --bg-color: #111827;
+    --surface-color: #1f2937;
+    --text-primary: #f9fafb;
+    --text-secondary: #d1d5db;
+    --accent-color: #60a5fa;
+    --border-color: #374151;
+}
+
 /* --- Reset & Base Styles --- */
 * {
     box-sizing: border-box;
@@ -82,6 +91,14 @@ header {
     font-weight: 500;
 }
 
+.theme-toggle {
+    background: var(--surface-color) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 6px;
+    padding: 0.35rem 0.75rem !important;
+}
+
 /* --- Main Layout & Page Switching --- */
 main {
     max-width: 960px;
@@ -129,24 +146,6 @@ p {
     color: var(--text-secondary);
 }
 
-/* --- Buttons --- */
-.btn {
-    display: inline-block;
-    background-color: var(--accent-color);
-    color: #ffffff;
-    padding: 0.75rem 1.5rem;
-    border-radius: 6px;
-    font-weight: 500;
-    border: none;
-    cursor: pointer;
-    margin-top: 0.5rem;
-}
-
-.btn:hover {
-    opacity: 0.9;
-    text-decoration: none;
-}
-
 /* --- Wide Expandable Project Panels --- */
 .project-list {
     display: flex;
@@ -160,7 +159,6 @@ p {
     border: 1px solid var(--border-color);
     border-radius: 10px;
     overflow: hidden;
-    cursor: pointer;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
@@ -172,6 +170,7 @@ p {
 .panel-header {
     display: flex;
     align-items: stretch;
+    cursor: pointer;
 }
 
 .panel-cover {
@@ -246,10 +245,6 @@ p {
     font-weight: 500;
 }
 
-.short-desc {
-    margin-bottom: 0;
-}
-
 /* --- Expandable Details Drawer --- */
 .panel-details {
     display: grid;
@@ -273,20 +268,13 @@ p {
     border-top-color: var(--border-color);
 }
 
-.expanded-media video,
-.expanded-media iframe {
-    width: 100%;
-    max-height: 450px;
-    border-radius: 6px;
-    margin-bottom: 1rem;
-    border: none;
-}
-
 .project-links {
     display: flex;
     gap: 1.25rem;
     font-size: 0.95rem;
     font-weight: 500;
+    margin-top: auto;
+    padding-top: 1rem;
 }
 
 /* Stack cover image on top on narrow phones */
@@ -398,12 +386,16 @@ p {
     font-size: 1.05rem;
 }
 
+#resume ul {
+    margin-left: 2rem;
+}
+
 /* --- Footer --- */
 footer {
     text-align: center;
     padding: 1.5rem;
     border-top: 1px solid var(--border-color);
-    color: var(-text-secondary);
+    color: var(--text-secondary);
     font-size: 0.9rem;
 }
 
@@ -418,29 +410,6 @@ footer {
     font-size: 2rem;
     }
 }
-
-
-.document-container {
-    position: relative;
-    max-width: 850px;
-    margin: 0 auto;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-#pdf-canvas {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-.textLayer {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    line-height: 1.0;
-}
-
-
 .download-wrapper {
     text-align: center;
     margin-top: 20px;
